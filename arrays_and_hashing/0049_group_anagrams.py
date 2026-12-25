@@ -5,10 +5,16 @@ from collections import defaultdict
 
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        grouped_anagrams = defaultdict(list)
+        anagrams = defaultdict(list)
+
+        base = ord('a')
 
         for s in strs:
-            key = "".join(c for c in sorted(s))
-            grouped_anagrams[key].append(s)
+            count = [0] * 26
 
-        return list(grouped_anagrams.values())
+            for c in s:
+                count[ord(c) - base] += 1
+
+            anagrams[tuple(count)].append(s)
+
+        return list(anagrams.values())
