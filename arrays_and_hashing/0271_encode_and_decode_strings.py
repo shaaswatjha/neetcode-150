@@ -1,28 +1,29 @@
 # https://leetcode.com/problems/encode-and-decode-strings/
 # https://neetcode.io/problems/string-encode-and-decode/question
 
-class Solution:
 
+class Solution:
     def encode(self, strs: list[str]) -> str:
-        result = ""
+        encoded = []
 
         for s in strs:
-            result += str(len(s)) + "#" + s
-            
-        return result
+            encoded.append(str(len(s)) + "#" + s)
+
+        return "".join(encoded)
 
     def decode(self, s: str) -> list[str]:
-        result, i = [], 0
+        decoded, i = [], 0
 
         while i < len(s):
             j = i
 
-            while s[j] != '#':
+            while s[j] != "#":
                 j += 1
+
             length = int(s[i:j])
 
-            result.append(s[j + 1: j + 1 + length])
+            decoded.append(s[j + 1 : j + 1 + length])
 
             i = j + 1 + length
 
-        return result
+        return decoded
