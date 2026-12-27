@@ -1,20 +1,19 @@
-# 0238_product_of_array_except_self
+# https://leetcode.com/problems/product-of-array-except-self/
+
 
 class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
-        result = []
+        n = len(nums)
+        output = [1] * n
 
-        prefixResult = 1
-        result.append(prefixResult)
+        prefix = 1
+        for i in range(n - 1):
+            prefix *= nums[i]
+            output[i + 1] = prefix
 
-        for i in range(len(nums) - 1):
-            prefixResult *= nums[i]
-            result.append(prefixResult)
+        postfix = 1
+        for i in range(n - 1, 0, -1):
+            postfix *= nums[i]
+            output[i - 1] *= postfix
 
-        postfixResult = 1
-
-        for j in range(len(nums) - 1, 0, -1):
-            postfixResult *= nums[j]
-            result[j - 1] *= postfixResult
-
-        return result
+        return output
